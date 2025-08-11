@@ -1,0 +1,32 @@
+# clone project (atau buat baru)
+mkdir loreforge && cd loreforge
+
+# buat React project (pakai Vite)
+npm create vite@latest . -- --template react
+
+# install deps
+npm install ethers
+
+# install TailwindCSS
+npm install -D tailwindcss postcss autoprefixer
+npx tailwindcss init -p
+
+# konfigurasi Tailwind (tailwind.config.js)
+export default {
+  content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
+  theme: {
+    extend: {},
+  },
+  plugins: [],
+};
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+npm run dev
+git init
+git add .
+git commit -m "Initial LoreForge website"
+git branch -M main
+git remote add origin https://github.com/USERNAME/loreforge.git
+git push -u origin main
+https://loreforge.vercel.app
